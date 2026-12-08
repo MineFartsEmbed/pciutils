@@ -19,6 +19,8 @@
 #include <devpkey.h>
 #include <pciprop.h>
 
+#include "pci.h"
+
 namespace pciutils {
 
     inline int getUINumber(DEVINST currentInstance) {
@@ -98,10 +100,10 @@ namespace pciutils {
         return 0;
     }
 
-    inline int GetWindowsPcieLanesInfo(int bus, int dev) {
+    inline int GetPcieLanesInfo(struct pci_dev* src) {
 
         HDEVINFO hDevInfo = getHDEVINFO();
-        DEVINST devInst = FindDeviceInstance(hDevInfo, bus, dev);
+        DEVINST devInst = FindDeviceInstance(hDevInfo, src->bus, src->dev);
 
         int laneCount = -1;
         if (devInst != 0) {
