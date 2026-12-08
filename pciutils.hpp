@@ -13,6 +13,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <filesystem>
+#include <string>
 
 #include "pciutils/pci_ids.h"
 
@@ -83,6 +84,8 @@ namespace pciutils {
     using ::pci_set_name_list_path;
     using ::pci_id_cache_flush;
 
+    using str = std::string;
+
     void pci_load_name_list2(pci_access* pacc) {
         if (pci_load_name_list(pacc)) return;
 
@@ -106,7 +109,7 @@ namespace pciutils {
         
     }
 
-    char* pci_lookup_name2(pci_access *pacc, pci_dev* dev, int flags) {
+    str pci_lookup_name2(pci_access *pacc, pci_dev* dev, int flags) {
         char buffer[512];
         char* value = pci_lookup_name(
             pacc,
@@ -115,7 +118,7 @@ namespace pciutils {
             dev->vendor_id,
             dev->device_id
         );
-        return const_cast<char*>(strdup(value));
+        return value ? std::string(value) : std::string{};
     }
 
     template <typename... Ints>
@@ -156,7 +159,7 @@ namespace pciutils {
                 }
             #endif
 
-            local_list.push_back(dst);
+            local_list.push_back(std::move(dst));
         }
 
         pci_cleanup(pacc);

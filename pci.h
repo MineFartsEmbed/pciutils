@@ -12,6 +12,8 @@
 #ifndef _PCI_LIB_H
 #define _PCI_LIB_H
 
+#include <string.h>
+
 #ifdef  __cplusplus
 extern "C" {
 #endif
@@ -182,8 +184,8 @@ struct pci_dev {
 
   int lanes = -1;
 
-  char* device_name;
-  char* vendor_name;
+  std::string device_name;
+  std::string vendor_name;
 
 };
 
