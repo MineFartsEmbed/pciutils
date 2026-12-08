@@ -11,7 +11,7 @@
 
 #include <cstdint>
 
-#include "pci.h"
+#include "pciutils/pci.h"
 
 namespace pciutils {
 
