@@ -1,3 +1,12 @@
+/*
+ *	The PCI Library
+ *
+ *	Copyright (c) 2026 Phil Hunt <philiphuntiv@gmail.com>
+ *
+ *	Can be freely distributed and used under the terms of the GNU GPL v2+
+ *
+ *	SPDX-License-Identifier: GPL-2.0-or-later
+ */
 #pragma once
 
 #include <vector>

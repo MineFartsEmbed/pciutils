@@ -2,6 +2,7 @@
  *	The PCI Library
  *
  *	Copyright (c) 1997--2025 Martin Mares <mj@ucw.cz>
+ *	Copyright (c) 2026 Phil Hunt <philiphuntiv@gmail.com>
  *
  *	Can be freely distributed and used under the terms of the GNU GPL v2+
  *
