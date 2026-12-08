@@ -25,6 +25,10 @@
 
     #include "win.hpp"
 
+#else
+
+    #include "nix.hpp"
+
 #endif
 
 #include "pci.h"
@@ -147,14 +151,7 @@ namespace pciutils {
             dst.vendor_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_VENDOR);
             dst.device_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_DEVICE);
 
-            #ifdef _WIN32
-                dst.lanes = GetWindowsPcieLanesInfo(src->bus, src->dev);
-            #else
-                if (pci_cap* cap = pci_find_cap(src, PCI_CAP_ID_EXP, PCI_CAP_NORMAL); cap != nullptr) {
-                    uint16_t link = pci_read_word(src, cap->addr + PCI_EXP_LNKSTA);
-                    dst.lanes = (link & PCI_EXP_LNKSTA_WIDTH) >> 4;
-                }
-            #endif
+            dst.lanes = GetPcieLanesInfo(src);
 
             local_list.push_back(dst);
         }
