@@ -15,7 +15,7 @@
 
 namespace pciutils {
 
-    inline int GetPcieLanesInfo(struct pci_dev* src) {
+    inline int GetPcieLanesInfo(struct ::pci_dev* src) {
         pci_cap* cap = pci_find_cap(src, PCI_CAP_ID_EXP, PCI_CAP_NORMAL);
         if (cap != nullptr) {
             uint16_t link = pci_read_word(src, cap->addr + PCI_EXP_LNKSTA);

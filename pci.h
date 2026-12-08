@@ -12,8 +12,6 @@
 #ifndef _PCI_LIB_H
 #define _PCI_LIB_H
 
-#include <string.h>
-
 #ifdef  __cplusplus
 extern "C" {
 #endif
@@ -183,9 +181,6 @@ struct pci_dev {
   struct pci_cap *last_cap;		/* Last capability in the list */
 
   int lanes = -1;
-
-  std::string device_name;
-  std::string vendor_name;
 
 };
 

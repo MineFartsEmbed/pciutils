@@ -17,6 +17,8 @@
 
 #include "pciutils/pci_ids.h"
 
+#include "pci.h"
+
 #ifdef _WIN32
 
     #pragma comment(lib, __FILE__ "\\..\\pci.lib")
@@ -32,8 +34,6 @@
 
 #endif
 
-#include "pci.h"
-
 namespace fs = std::filesystem;
 
 namespace pciutils {
@@ -45,7 +45,6 @@ namespace pciutils {
     // --- Structures ---
     using ::pci_access;
     using ::pci_param;
-    using ::pci_dev;
     using ::pci_msi_routing;
     using ::pci_cap;
     using ::pci_filter;
@@ -90,7 +89,13 @@ namespace pciutils {
 
     using str = std::string;
 
-    void pci_load_name_list2(pci_access* pacc) {
+    struct pci_dev : ::pci_dev {
+        int lanes = -1;
+        std::string device_name;
+        std::string vendor_name;
+    };
+
+    inline void pci_load_name_list2(pci_access* pacc) {
         if (pci_load_name_list(pacc)) return;
 
         #ifdef _WIN32
@@ -113,7 +118,7 @@ namespace pciutils {
         
     }
 
-    str pci_lookup_name2(pci_access *pacc, pci_dev* dev, int flags) {
+    inline str pci_lookup_name2(pci_access *pacc, struct ::pci_dev* dev, int flags) {
         char buffer[512];
         char* value = pci_lookup_name(
             pacc,
@@ -130,17 +135,17 @@ namespace pciutils {
         return ((hexs == 0x0000 || hexs == 0xFFFF) && ...);
     }
 
-    using pci_devs = std::vector<pci_dev>;
+    using std::vector;
 
-    inline pci_devs get_devices() {
-        pci_devs local_list;
+    inline vector<pci_dev> get_devices() {
+        vector<pci_dev> local_list;
 
         struct pci_access *pacc = pci_alloc();
         pci_init(pacc);
         pci_load_name_list2(pacc);
         pci_scan_bus(pacc);
 
-        for (struct pci_dev *src = pacc->devices; src; src = src->next) {
+        for (::pci_dev *src = pacc->devices; src; src = src->next) {
 
             pci_fill_info(src, PCI_FILL_IDENT | PCI_FILL_CLASS | PCI_FILL_IO_FLAGS | PCI_FILL_CAPS);
 
@@ -157,6 +162,7 @@ namespace pciutils {
             dst.lanes = GetPcieLanesInfo(src);
 
             local_list.push_back(std::move(dst));
+
         }
 
         pci_cleanup(pacc);

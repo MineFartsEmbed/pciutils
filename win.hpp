@@ -100,7 +100,7 @@ namespace pciutils {
         return 0;
     }
 
-    inline int GetPcieLanesInfo(struct pci_dev* src) {
+    inline int GetPcieLanesInfo(struct ::pci_dev* src) {
 
         HDEVINFO hDevInfo = getHDEVINFO();
         DEVINST devInst = FindDeviceInstance(hDevInfo, src->bus, src->dev);
