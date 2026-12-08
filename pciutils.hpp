@@ -105,7 +105,7 @@ namespace pciutils {
                 out.close();
             }
             
-            pci_set_name_list_path(pacc, const_cast<char*>(temp_file.string().c_str()), 0);
+            pci_set_name_list_path(pacc, _strdup(temp_file.string().c_str()), 1);
 
             pci_load_name_list(pacc);
 
