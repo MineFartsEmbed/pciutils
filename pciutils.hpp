@@ -9,10 +9,9 @@
  */
 #pragma once
 
+#include <string>
+#include <utility>
 #include <vector>
-#include <fstream>
-#include <cstdlib>
-#include <filesystem>
 
 #include "pciutils/pci_ids.h"
 #include "pciutils/pci.h"
@@ -25,10 +24,6 @@
 #else
     #include "pciutils/nix.hpp"
 #endif
-
-#include "pci.h"
-
-namespace fs = std::filesystem;
 
 namespace pciutils {
 
@@ -81,29 +76,6 @@ namespace pciutils {
     using ::pci_free_name_list;
     using ::pci_set_name_list_path;
     using ::pci_id_cache_flush;
-
-    void pci_load_name_list2(pci_access* pacc) {
-        if (pci_load_name_list(pacc)) return;
-
-        #ifdef _WIN32
-            char temp_dir[MAX_PATH];
-            GetTempPathA(MAX_PATH, temp_dir);
-
-            fs::path temp_file = fs::path(temp_dir) / "baked_pci.ids";
-            
-            if (!fs::exists(temp_file)) { 
-                std::ofstream out(temp_file, std::ios::binary);
-                out.write(reinterpret_cast<const char*>(pci_ids), pci_ids_len);
-                out.close();
-            }
-            
-            pci_set_name_list_path(pacc, const_cast<char*>(temp_file.string().c_str()), 0);
-
-            pci_load_name_list(pacc);
-
-        #endif
-        
-    }
 
     char* pci_lookup_name2(pci_access *pacc, pci_dev* dev, int flags) {
         char buffer[512];

@@ -12,6 +12,10 @@
 #pragma comment(lib, "setupapi.lib")
 #pragma comment(lib, "cfgmgr32.lib")
 
+#include <cstring>
+#include <filesystem>
+#include <fstream>
+
 #include <windows.h>
 #include <setupapi.h>
 #include <cfgmgr32.h>
@@ -22,6 +26,8 @@
 #include "pciutils/pci.h"
 
 namespace pciutils {
+
+    namespace fs = std::filesystem;
 
     inline int getUINumber(DEVINST currentInstance) {
 
@@ -140,6 +146,26 @@ namespace pciutils {
 
         SetupDiDestroyDeviceInfoList(hDevInfo);
         return slot;
+    }
+
+    inline void pci_load_name_list2(pci_access* pacc) {
+        if (pci_load_name_list(pacc)) return;
+
+        char temp_dir[MAX_PATH];
+        GetTempPathA(MAX_PATH, temp_dir);
+
+        fs::path temp_file = fs::path(temp_dir) / "baked_pci.ids";
+        
+        if (!fs::exists(temp_file)) { 
+            std::ofstream out(temp_file, std::ios::binary);
+            out.write(reinterpret_cast<const char*>(pci_ids), pci_ids_len);
+            out.close();
+        }
+        
+        pci_set_name_list_path(pacc, _strdup(temp_file.string().c_str()), 1);
+
+        pci_load_name_list(pacc);
+
     }
 
 }

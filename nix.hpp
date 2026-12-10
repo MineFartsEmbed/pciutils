@@ -33,4 +33,8 @@ namespace pciutils {
         return -1;
     }
 
+    inline void pci_load_name_list2(pci_access* pacc) {
+        pci_load_name_list(pacc);
+    }
+    
 }
