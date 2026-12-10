@@ -13,6 +13,7 @@
 #include <fstream>
 #include <cstdlib>
 #include <filesystem>
+#include <cstdint>
 #include <string>
 
 #include "pciutils/pci_ids.h"
@@ -82,10 +83,14 @@ namespace pciutils {
 
     using str = std::string;
 
-    struct pci_dev : ::pci_dev {
-        int lanes = -1;
-        std::string device_name;
+    struct pci_dev {
+        u16 vendor_id = 0;
+        u16 device_id = 0;
+        u16 device_class = 0;
         std::string vendor_name;
+        std::string device_name;
+        int slot = -1;
+        int lanes = -1;
     };
 
     inline void pci_load_name_list2(pci_access* pacc) {
