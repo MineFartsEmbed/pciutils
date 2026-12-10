@@ -9,6 +9,7 @@
  */
 #pragma once
 
+#include <cstdint>
 #include <string>
 #include <utility>
 #include <vector>
@@ -77,6 +78,20 @@ namespace pciutils {
     using ::pci_set_name_list_path;
     using ::pci_id_cache_flush;
 
+    // --- stdlib ---
+    using std::vector;
+    using std::uint16_t;
+
+    struct pci_card {
+        uint16_t device_id = 0;
+        uint16_t vendor_id = 0;
+        uint16_t device_class = 0;
+        char* vendor_name = nullptr;
+        char* device_name = nullptr;
+        int slot = -1;
+        int lanes = -1;
+    };
+
     char* pci_lookup_name2(pci_access *pacc, pci_dev* dev, int flags) {
         char buffer[512];
         char* value = pci_lookup_name(
@@ -94,10 +109,8 @@ namespace pciutils {
         return ((hexs == 0x0000 || hexs == 0xFFFF) && ...);
     }
 
-    using pci_devs = std::vector<pci_dev>;
-
-    inline pci_devs get_devices() {
-        pci_devs local_list;
+    inline vector<pci_card> get_devices() {
+        vector<pci_card> local_list;
 
         struct pci_access *pacc = pci_alloc();
         pci_init(pacc);
@@ -110,18 +123,16 @@ namespace pciutils {
 
             if (is_off(src->vendor_id, src->device_id)) continue;
             
-            pci_dev dst{};
-            dst.device_id = src->device_id;
-            dst.vendor_id = src->vendor_id;
-            dst.device_class = src->device_class;
+            local_list.push_back({
+                .device_id = src->device_id,
+                .vendor_id = src->vendor_id,
+                .device_class = src->device_class,
+                .vendor_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_VENDOR),
+                .device_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_DEVICE),
+                .slot = GetPcieSlotInfo(src),
+                .lanes = GetPcieLanesInfo(src)
+            });
             
-            dst.vendor_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_VENDOR);
-            dst.device_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_DEVICE);
-
-            dst.slot = GetPcieSlotInfo(src);
-            dst.lanes = GetPcieLanesInfo(src);
-
-            local_list.push_back(dst);
         }
 
         pci_cleanup(pacc);

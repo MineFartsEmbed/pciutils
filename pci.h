@@ -2,7 +2,6 @@
  *	The PCI Library
  *
  *	Copyright (c) 1997--2025 Martin Mares <mj@ucw.cz>
- *	Copyright (c) 2026 Phil Hunt <philiphuntiv@gmail.com>
  *
  *	Can be freely distributed and used under the terms of the GNU GPL v2+
  *
@@ -17,11 +16,11 @@ extern "C" {
 #endif
 
 #ifndef PCI_CONFIG_H
-#include "pciutils/config.h"
+#include "config.h"
 #endif
 
-#include "pciutils/header.h"
-#include "pciutils/types.h"
+#include "header.h"
+#include "types.h"
 
 #define PCI_LIB_VERSION 0x030f00
 
@@ -179,12 +178,6 @@ struct pci_dev {
   void *backend_data;			/* Private data for of the back end */
   struct pci_property *properties;	/* A linked list of extra properties */
   struct pci_cap *last_cap;		/* Last capability in the list */
-
-  int lanes = -1;
-
-  char* device_name;
-  char* vendor_name;
-
 };
 
 #define PCI_ADDR_IO_MASK (~(pciaddr_t) 0x3)
