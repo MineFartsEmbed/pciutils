@@ -143,7 +143,7 @@ namespace pciutils {
         pci_load_name_list2(pacc);
         pci_scan_bus(pacc);
 
-        for (::pci_dev *src = pacc->devices; src; src = src->next) {
+        for (::pci_dev* src = pacc->devices; src != nullptr; src = src->next) {
 
             pci_fill_info(src, PCI_FILL_IDENT | PCI_FILL_CLASS | PCI_FILL_IO_FLAGS | PCI_FILL_CAPS);
 
