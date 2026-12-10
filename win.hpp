@@ -19,7 +19,7 @@
 #include <devpkey.h>
 #include <pciprop.h>
 
-#include "pci.h"
+#include "pciutils/pci.h"
 
 namespace pciutils {
 

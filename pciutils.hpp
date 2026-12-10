@@ -16,22 +16,15 @@
 #include <string>
 
 #include "pciutils/pci_ids.h"
-
-#include "pci.h"
+#include "pciutils/pci.h"
 
 #ifdef _WIN32
-
     #pragma comment(lib, __FILE__ "\\..\\pci.lib")
-
     #pragma comment(lib, "cfgmgr32.lib")
     #pragma comment(lib, "advapi32.lib")
-
-    #include "win.hpp"
-
+    #include "pciutils/win.hpp"
 #else
-
-    #include "nix.hpp"
-
+    #include "pciutils/nix.hpp"
 #endif
 
 namespace fs = std::filesystem;
