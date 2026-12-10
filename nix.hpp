@@ -24,4 +24,13 @@ namespace pciutils {
         return -1;
     }
 
+    inline int GetPcieSlotInfo(struct ::pci_dev* src) {
+        pci_cap* cap = pci_find_cap(src, PCI_CAP_ID_EXP, PCI_CAP_NORMAL);
+        if (cap != nullptr) {
+            uint32_t slot_cap = pci_read_long(src, cap->addr + PCI_EXP_SLTCAP);
+            return static_cast<int>((slot_cap >> 19) & 0x1FFF);
+        }
+        return -1;
+    }
+
 }

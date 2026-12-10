@@ -130,4 +130,16 @@ namespace pciutils {
         return laneCount;
     }
 
+    inline int GetPcieSlotInfo(struct ::pci_dev* src) {
+
+        HDEVINFO hDevInfo = getHDEVINFO();
+        if (hDevInfo == INVALID_HANDLE_VALUE) return -1;
+
+        DEVINST devInst = FindDeviceInstance(hDevInfo, src->bus, src->dev);
+        int slot = (devInst != 0) ? getUINumber(devInst) : -1;
+
+        SetupDiDestroyDeviceInfoList(hDevInfo);
+        return slot;
+    }
+
 }

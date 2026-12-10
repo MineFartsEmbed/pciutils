@@ -152,6 +152,7 @@ namespace pciutils {
             dst.vendor_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_VENDOR);
             dst.device_name = pci_lookup_name2(pacc, src, PCI_LOOKUP_DEVICE);
 
+            dst.slot = GetPcieSlotInfo(src);
             dst.lanes = GetPcieLanesInfo(src);
 
             local_list.push_back(std::move(dst));
