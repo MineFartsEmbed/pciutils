@@ -81,18 +81,19 @@ namespace pciutils {
     // --- stdlib ---
     using std::vector;
     using std::uint16_t;
+    using std::string;
 
     struct pci_card {
         uint16_t device_id = 0;
         uint16_t vendor_id = 0;
         uint16_t device_class = 0;
-        char* vendor_name = nullptr;
-        char* device_name = nullptr;
+        string vendor_name;
+        string device_name;
         int slot = -1;
         int lanes = -1;
     };
 
-    char* pci_lookup_name2(pci_access *pacc, pci_dev* dev, int flags) {
+    string pci_lookup_name2(pci_access* pacc, pci_dev* dev, int flags) {
         char buffer[512];
         char* value = pci_lookup_name(
             pacc,
@@ -101,7 +102,7 @@ namespace pciutils {
             dev->vendor_id,
             dev->device_id
         );
-        return const_cast<char*>(strdup(value));
+        return string(value);
     }
 
     template <typename... Ints>
