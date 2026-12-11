@@ -15,7 +15,10 @@
 #include <vector>
 
 #include "pciutils/pci_ids.h"
-#include "pciutils/pci.h"
+
+#pragma pack(push, 8)
+    #include "pciutils/pci.h"
+#pragma pack(pop)
 
 #ifdef _WIN32
     #pragma comment(lib, __FILE__ "\\..\\pci.lib")

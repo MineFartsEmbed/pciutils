@@ -23,7 +23,9 @@
 #include <devpkey.h>
 #include <pciprop.h>
 
-#include "pciutils/pci.h"
+#pragma pack(push, 8)
+    #include "pciutils/pci.h"
+#pragma pack(pop)
 
 namespace pciutils {
 

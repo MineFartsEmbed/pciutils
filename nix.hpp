@@ -11,7 +11,9 @@
 
 #include <cstdint>
 
-#include "pciutils/pci.h"
+#pragma pack(push, 8)
+    #include "pciutils/pci.h"
+#pragma pack(pop)
 
 namespace pciutils {
 
